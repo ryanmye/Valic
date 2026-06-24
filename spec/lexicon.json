@@ -1,0 +1,253 @@
+{
+  "version": "1.0.0",
+  "domains": {
+    "primordial_elements": {
+      "ign": "Fire",
+      "aqu": "Water",
+      "terr": "Earth",
+      "vent": "Air",
+      "aeth": "Aether",
+      "lux": "Light",
+      "umbr": "Dark"
+    },
+    "living_domains": {
+      "vit": "Life",
+      "anim": "Spirit",
+      "mens": "Mind",
+      "sangu": "Blood"
+    },
+    "abstract_domains": {
+      "form": "Shape",
+      "ver": "Truth",
+      "null": "Negation"
+    }
+  },
+  "forces": {
+    "mot": "Motion",
+    "grav": "Gravity",
+    "temp": "Time",
+    "spat": "Space",
+    "son": "Sound",
+    "nexus": "Connection",
+    "sig": "Containment"
+  },
+  "operations": {
+    "ar": {
+      "name": "Create",
+      "class": "constructive"
+    },
+    "or": {
+      "name": "Bind",
+      "class": "structural"
+    },
+    "ir": {
+      "name": "Direct",
+      "class": "vectoring"
+    },
+    "el": {
+      "name": "Expand",
+      "class": "transform"
+    },
+    "un": {
+      "name": "Dissolve",
+      "class": "reductive"
+    },
+    "eth": {
+      "name": "Transform",
+      "class": "transform"
+    },
+    "ath": {
+      "name": "Strengthen",
+      "class": "amplify"
+    },
+    "is": {
+      "name": "Perceive",
+      "class": "sense"
+    }
+  },
+  "valic_roots": {
+    "ign": "ign",
+    "aqu": "aqu",
+    "terr": "terr",
+    "vent": "vent",
+    "aeth": "aeth",
+    "lux": "lux",
+    "umbr": "umbr",
+    "mot": "mot",
+    "grav": "grav",
+    "temp": "temp",
+    "spat": "spat",
+    "son": "son",
+    "nexus": "nexus",
+    "sig": "sig",
+    "vit": "vit",
+    "anim": "anim",
+    "mens": "mens",
+    "sangu": "sangu",
+    "form": "form",
+    "ver": "ver",
+    "null": "null"
+  },
+  "arcane_syntax_tokens": {
+    "SOURCE": [
+      "THERMAL",
+      "HYDRAL",
+      "TERRAL",
+      "AERIAL",
+      "AETHERIC",
+      "LUMINAL",
+      "UMBRA",
+      "SELF",
+      "AMBIENT",
+      "FOCUS"
+    ],
+    "FORM": [
+      "SPHERE",
+      "BOLT",
+      "BEAM",
+      "LANCE",
+      "WALL",
+      "FIELD",
+      "CHAIN",
+      "ANCHOR"
+    ],
+    "VECTOR": [
+      "FORWARD",
+      "RADIAL_OUT",
+      "RADIAL_IN",
+      "UPWARD",
+      "DOWNWARD",
+      "ANCHORED"
+    ],
+    "EXECUTION": [
+      "LAUNCH",
+      "MAINTAIN",
+      "PULSE",
+      "BIND",
+      "DISPEL"
+    ]
+  },
+  "true_names": {
+    "Aesh": {
+      "domain": "ign",
+      "defaults": {
+        "purity": "high",
+        "profile": "turbulent"
+      }
+    },
+    "Nhal": {
+      "domain": "aqu",
+      "defaults": {
+        "purity": "high",
+        "profile": "smooth"
+      }
+    },
+    "Tor": {
+      "domain": "terr",
+      "defaults": {
+        "purity": "high",
+        "profile": "layered"
+      }
+    },
+    "Vael": {
+      "domain": "vent",
+      "defaults": {
+        "purity": "high",
+        "profile": "diffuse"
+      }
+    },
+    "Eon": {
+      "domain": "aeth",
+      "defaults": {
+        "purity": "high",
+        "profile": "crystalline"
+      }
+    },
+    "Elyr": {
+      "domain": "lux",
+      "defaults": {
+        "purity": "high",
+        "profile": "smooth"
+      }
+    },
+    "Umbraeth": {
+      "domain": "umbr",
+      "defaults": {
+        "purity": "high",
+        "profile": "viscous"
+      }
+    }
+  },
+  "derived_phenomena": {
+    "ice": {
+      "domains": [
+        "aqu"
+      ],
+      "forces": [
+        "temp",
+        "sig"
+      ],
+      "morphology_profile": "crystalline"
+    },
+    "lightning": {
+      "domains": [
+        "vent",
+        "ign"
+      ],
+      "forces": [
+        "mot"
+      ],
+      "morphology_profile": "turbulent"
+    },
+    "magma": {
+      "domains": [
+        "ign",
+        "terr"
+      ],
+      "forces": [
+        "sig"
+      ],
+      "morphology_profile": "viscous"
+    },
+    "mist": {
+      "domains": [
+        "aqu",
+        "vent"
+      ],
+      "forces": [
+        "spat"
+      ],
+      "morphology_profile": "diffuse"
+    },
+    "metal": {
+      "domains": [
+        "terr"
+      ],
+      "forces": [
+        "sig",
+        "ath"
+      ],
+      "morphology_profile": "layered"
+    }
+  },
+  "ring_architecture": [
+    "intent_core",
+    "domain_ring",
+    "force_ring",
+    "morphology_ring",
+    "targeting_ring",
+    "constraint_ring",
+    "execution_ring"
+  ],
+  "glyph_primitives": {
+    "circle": "containment",
+    "triangle": "projection",
+    "square": "stability",
+    "hexagon": "composition",
+    "spiral": "transformation",
+    "radialLine": "vector_or_relation",
+    "arc": "partial_application",
+    "node": "parameter_slot",
+    "rune": "lexical_token"
+  }
+}

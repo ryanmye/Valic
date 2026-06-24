@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://valic.local/spec/spell.schema.json",
+  "title": "Valic Canonical Spell Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "input",
+    "intent",
+    "compile"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "notation"
+      ],
+      "properties": {
+        "layer": {
+          "type": "string",
+          "enum": [
+            "valic",
+            "arcane",
+            "true_name",
+            "canonical"
+          ]
+        },
+        "notation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_intent",
+        "domains",
+        "forces",
+        "morphology",
+        "targeting",
+        "constraints",
+        "execution"
+      ],
+      "properties": {
+        "core_intent": {
+          "type": "string",
+          "enum": [
+            "manifest",
+            "alter",
+            "bind",
+            "perceive",
+            "negate"
+          ]
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primary"
+          ],
+          "properties": {
+            "primary": {
+              "$ref": "#/$defs/domainToken"
+            },
+            "secondary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/domainToken"
+              },
+              "uniqueItems": true,
+              "maxItems": 4
+            },
+            "derived_phenomenon": {
+              "type": "string",
+              "enum": [
+                "ice",
+                "lightning",
+                "metal",
+                "magma",
+                "mist"
+              ]
+            },
+            "true_name_overrides": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/trueNameToken"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "forces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/forceToken"
+          },
+          "uniqueItems": true,
+          "maxItems": 6
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operationToken"
+          },
+          "uniqueItems": true
+        },
+        "morphology": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "transform"
+          ],
+          "properties": {
+            "form": {
+              "type": "string",
+              "enum": [
+                "sphere",
+                "bolt",
+                "beam",
+                "lance",
+                "wall",
+                "field",
+                "glyph",
+                "chain",
+                "anchor"
+              ]
+            },
+            "transform": {
+              "type": "string",
+              "enum": [
+                "none",
+                "expand",
+                "compress",
+                "phase_shift",
+                "transmute",
+                "fracture"
+              ]
+            },
+            "profile": {
+              "type": "string",
+              "enum": [
+                "smooth",
+                "layered",
+                "turbulent",
+                "crystalline",
+                "viscous",
+                "diffuse"
+              ]
+            }
+          }
+        },
+        "targeting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "target_class",
+            "vector",
+            "scope"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "self",
+                "focus",
+                "ambient",
+                "bound_reservoir"
+              ]
+            },
+            "target_class": {
+              "type": "string",
+              "enum": [
+                "self",
+                "single_entity",
+                "area",
+                "link",
+                "line",
+                "warded_zone"
+              ]
+            },
+            "vector": {
+              "type": "string",
+              "enum": [
+                "forward",
+                "radial_out",
+                "radial_in",
+                "upward",
+                "downward",
+                "anchored"
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "point",
+                "cone",
+                "line",
+                "sphere",
+                "ring",
+                "network"
+              ]
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "duration",
+            "stability",
+            "containment"
+          ],
+          "properties": {
+            "duration": {
+              "type": "string",
+              "enum": [
+                "instant",
+                "sustained",
+                "channeled",
+                "persistent"
+              ]
+            },
+            "stability": {
+              "type": "string",
+              "enum": [
+                "fragile",
+                "balanced",
+                "hardened"
+              ]
+            },
+            "containment": {
+              "type": "string",
+              "enum": [
+                "open",
+                "bounded",
+                "sealed"
+              ]
+            },
+            "safety_limit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger",
+            "mode",
+            "closure_sigil"
+          ],
+          "properties": {
+            "trigger": {
+              "type": "string",
+              "enum": [
+                "spoken_seal",
+                "gesture_seal",
+                "timed",
+                "contact",
+                "conditional"
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "launch",
+                "maintain",
+                "pulse",
+                "bind",
+                "dispel"
+              ]
+            },
+            "closure_sigil": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "compile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_id",
+        "normalization",
+        "layout"
+      ],
+      "properties": {
+        "canonical_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{16,64}$"
+        },
+        "normalization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "defaults_applied",
+            "sorted_keys"
+          ],
+          "properties": {
+            "defaults_applied": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sorted_keys": {
+              "type": "boolean"
+            },
+            "equivalence_class": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ring_count",
+            "angular_slots",
+            "seed"
+          ],
+          "properties": {
+            "ring_count": {
+              "type": "integer",
+              "const": 6
+            },
+            "angular_slots": {
+              "type": "integer",
+              "minimum": 12,
+              "maximum": 360
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "domainToken": {
+      "type": "string",
+      "enum": [
+        "ign",
+        "aqu",
+        "terr",
+        "vent",
+        "aeth",
+        "lux",
+        "umbr",
+        "vit",
+        "anim",
+        "mens",
+        "sangu",
+        "form",
+        "ver",
+        "null"
+      ]
+    },
+    "forceToken": {
+      "type": "string",
+      "enum": [
+        "mot",
+        "grav",
+        "temp",
+        "spat",
+        "son",
+        "nexus",
+        "sig"
+      ]
+    },
+    "operationToken": {
+      "type": "string",
+      "enum": [
+        "ar",
+        "or",
+        "ir",
+        "el",
+        "un",
+        "eth",
+        "ath",
+        "is"
+      ]
+    },
+    "trueNameToken": {
+      "type": "string",
+      "enum": [
+        "Aesh",
+        "Nhal",
+        "Tor",
+        "Vael",
+        "Eon",
+        "Elyr",
+        "Umbraeth"
+      ]
+    }
+  }
+}

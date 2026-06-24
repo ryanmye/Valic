@@ -1,0 +1,191 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "fire_lance_valic",
+      "input": {
+        "layer": "valic",
+        "notation": "Ignar Motir Formor Ad hostem Fer"
+      },
+      "expected_intent_ir": {
+        "core_intent": "manifest",
+        "domains": {
+          "primary": "ign"
+        },
+        "forces": [
+          "mot"
+        ],
+        "morphology": {
+          "form": "lance",
+          "transform": "none",
+          "profile": "turbulent"
+        },
+        "targeting": {
+          "source": "self",
+          "target_class": "single_entity",
+          "vector": "forward",
+          "scope": "line"
+        },
+        "constraints": {
+          "duration": "instant",
+          "stability": "balanced",
+          "containment": "bounded"
+        },
+        "execution": {
+          "trigger": "spoken_seal",
+          "mode": "launch",
+          "closure_sigil": "fer"
+        }
+      },
+      "expected_circle_ir": {
+        "equivalence_class": "manifest:ign:mot:lance:forward:instant:launch",
+        "canonical_id": "e4e1a27402c668f1",
+        "ring_tokens": {
+          "domain": [
+            "ign"
+          ],
+          "force": [
+            "mot"
+          ],
+          "morphology": [
+            "form:lance",
+            "transform:none",
+            "profile:turbulent"
+          ],
+          "targeting": [
+            "source:self",
+            "target:single_entity",
+            "vector:forward",
+            "scope:line"
+          ],
+          "constraint": [
+            "duration:instant",
+            "stability:balanced",
+            "containment:bounded"
+          ],
+          "execution": [
+            "trigger:spoken_seal",
+            "mode:launch",
+            "seal:fer"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fire_lance_arcane_equivalent",
+      "input": {
+        "layer": "arcane",
+        "notation": "DOMAIN: IGN; FORCE: MOT; FORM: LANCE; VECTOR: FORWARD; TARGET: SINGLE_ENTITY; DURATION: INSTANT; EXECUTION: LAUNCH"
+      },
+      "expected_equivalent_to": "fire_lance_valic",
+      "expected_circle_ir": {
+        "equivalence_class": "manifest:ign:mot:lance:forward:instant:launch",
+        "canonical_id": "e4e1a27402c668f1"
+      }
+    },
+    {
+      "id": "fire_lance_true_name_equivalent",
+      "input": {
+        "layer": "true_name",
+        "notation": "Aesh Motir Lance Fer"
+      },
+      "expected_equivalent_to": "fire_lance_valic",
+      "expected_circle_ir": {
+        "equivalence_class": "manifest:ign:mot:lance:forward:instant:launch",
+        "canonical_id": "e4e1a27402c668f1"
+      }
+    },
+    {
+      "id": "fire_bolt_variant",
+      "input": {
+        "layer": "canonical",
+        "notation": "{\"core_intent\":\"manifest\",\"domains\":{\"primary\":\"ign\"},\"forces\":[\"mot\"],\"morphology\":{\"form\":\"bolt\",\"transform\":\"none\",\"profile\":\"turbulent\"},\"targeting\":{\"source\":\"self\",\"target_class\":\"single_entity\",\"vector\":\"forward\",\"scope\":\"line\"},\"constraints\":{\"duration\":\"instant\",\"stability\":\"balanced\",\"containment\":\"bounded\"},\"execution\":{\"trigger\":\"spoken_seal\",\"mode\":\"launch\",\"closure_sigil\":\"fer\"}}"
+      },
+      "expected_circle_ir": {
+        "equivalence_class": "manifest:ign:mot:bolt:forward:instant:launch",
+        "canonical_id": "8378a1dcd6319739"
+      },
+      "expected_similarity_to_fire_lance": {
+        "minimum_score": 0.8,
+        "reason": "only morphology form differs"
+      }
+    },
+    {
+      "id": "ice_field_derived",
+      "input": {
+        "layer": "canonical",
+        "notation": "{\"core_intent\":\"manifest\",\"domains\":{\"primary\":\"aqu\",\"derived_phenomenon\":\"ice\"},\"forces\":[\"temp\",\"sig\"],\"morphology\":{\"form\":\"sphere\",\"transform\":\"expand\",\"profile\":\"crystalline\"},\"targeting\":{\"source\":\"ambient\",\"target_class\":\"area\",\"vector\":\"radial_out\",\"scope\":\"sphere\"},\"constraints\":{\"duration\":\"sustained\",\"stability\":\"hardened\",\"containment\":\"sealed\"},\"execution\":{\"trigger\":\"gesture_seal\",\"mode\":\"maintain\",\"closure_sigil\":\"thal\"}}"
+      },
+      "expected_circle_ir": {
+        "equivalence_class": "manifest:aqu+temp+sig:temp+sig:sphere:radial_out:sustained:maintain",
+        "canonical_id": "6543e85d293b5f2b",
+        "must_include_tokens": [
+          "domain:aqu",
+          "force:temp",
+          "force:sig",
+          "profile:crystalline"
+        ]
+      }
+    },
+    {
+      "id": "lightning_bolt_derived",
+      "input": {
+        "layer": "canonical",
+        "notation": "{\"core_intent\":\"manifest\",\"domains\":{\"primary\":\"vent\",\"secondary\":[\"ign\"],\"derived_phenomenon\":\"lightning\"},\"forces\":[\"mot\"],\"morphology\":{\"form\":\"bolt\",\"transform\":\"none\",\"profile\":\"turbulent\"},\"targeting\":{\"source\":\"self\",\"target_class\":\"single_entity\",\"vector\":\"forward\",\"scope\":\"line\"},\"constraints\":{\"duration\":\"instant\",\"stability\":\"balanced\",\"containment\":\"bounded\"},\"execution\":{\"trigger\":\"spoken_seal\",\"mode\":\"launch\",\"closure_sigil\":\"fer\"}}"
+      },
+      "expected_circle_ir": {
+        "equivalence_class": "manifest:vent+ign+mot:mot:bolt:forward:instant:launch",
+        "canonical_id": "80a33f5d2a98fe17",
+        "must_include_tokens": [
+          "domain:vent",
+          "domain:ign",
+          "force:mot"
+        ]
+      }
+    }
+  ],
+  "test_vectors": {
+    "determinism": [
+      {
+        "name": "same_input_same_circle_id",
+        "input_case": "fire_lance_valic",
+        "runs": 10,
+        "expect_unique_ids": 1
+      },
+      {
+        "name": "ordering_independence",
+        "input_layer": "canonical",
+        "variant_notations": [
+          "{\"core_intent\":\"manifest\",\"domains\":{\"primary\":\"ign\"},\"forces\":[\"mot\",\"sig\"],\"morphology\":{\"form\":\"bolt\",\"transform\":\"none\",\"profile\":\"turbulent\"},\"targeting\":{\"source\":\"self\",\"target_class\":\"single_entity\",\"vector\":\"forward\",\"scope\":\"line\"},\"constraints\":{\"duration\":\"instant\",\"stability\":\"balanced\",\"containment\":\"bounded\"},\"execution\":{\"trigger\":\"spoken_seal\",\"mode\":\"launch\",\"closure_sigil\":\"fer\"}}",
+          "{\"execution\":{\"mode\":\"launch\",\"trigger\":\"spoken_seal\",\"closure_sigil\":\"fer\"},\"constraints\":{\"containment\":\"bounded\",\"stability\":\"balanced\",\"duration\":\"instant\"},\"targeting\":{\"scope\":\"line\",\"vector\":\"forward\",\"target_class\":\"single_entity\",\"source\":\"self\"},\"morphology\":{\"profile\":\"turbulent\",\"transform\":\"none\",\"form\":\"bolt\"},\"forces\":[\"sig\",\"mot\"],\"domains\":{\"primary\":\"ign\"},\"core_intent\":\"manifest\"}"
+        ],
+        "expect_same_canonical_id": true
+      }
+    ],
+    "equivalence": [
+      {
+        "name": "three_language_layers_converge",
+        "cases": [
+          "fire_lance_valic",
+          "fire_lance_arcane_equivalent",
+          "fire_lance_true_name_equivalent"
+        ],
+        "expect_same_canonical_id": true
+      }
+    ],
+    "similarity": [
+      {
+        "name": "nearby_variation_fire_lance_vs_bolt",
+        "case_a": "fire_lance_valic",
+        "case_b": "fire_bolt_variant",
+        "expect_min_similarity": 0.8
+      },
+      {
+        "name": "distant_variation_fire_lance_vs_ice_field",
+        "case_a": "fire_lance_valic",
+        "case_b": "ice_field_derived",
+        "expect_max_similarity": 0.55
+      }
+    ]
+  }
+}
